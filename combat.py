@@ -35,7 +35,7 @@ def combat(player, enemy):
         print(f"\n[{player}] vs [{enemy.name} - HP: {enemy.health}]")
         print("(1) Attack")
         print("(2) Heal")
-        print("(3) Heal")
+        print("(3) Run")
 
         choice = input ("Choose: ").strip()
 

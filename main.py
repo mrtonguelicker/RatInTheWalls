@@ -1,5 +1,6 @@
 import random
 import sys
+from combat import combat, Enemy
 
 class Player: 
     
@@ -91,7 +92,7 @@ def parse_command(user_input):
     
     return (action, target)
 
-def game_loop(): 
+def game_loop(player): 
     # main game loop
 
     print ("\nType 'help' for a list of commands.\n")
@@ -151,7 +152,13 @@ def game_loop():
 
         elif action == "attack": 
             # TODO: start combat when combat and enemy are done 
-            print("There's nothing to fight here")
+            ### slotting in combat and temporary enemy class
+            
+            enemy = Enemy("Fat Rat", 30, 7, 2)
+            won = combat(player, enemy)
+            if not won and not player.is_alive(): 
+                break
+            #print("There's nothing to fight here")
         
         elif action == "heal": 
             # chevck for potion 
