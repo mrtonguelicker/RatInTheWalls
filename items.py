@@ -322,7 +322,7 @@ def create_test_inventory():
         RUSTY_DAGGER
         ]
 
-# test code here
+# test code here (will remove, just testing things)
 if __name__ == "__main__":
       
       class TestPlayer:
