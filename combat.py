@@ -7,6 +7,7 @@ handles turn based combat between the player and enemies.
 import random
 
 #temporary enemy class for testing
+#remove when actual enemy class is made
 class Enemy:
     def __init__(self, name, health, atk, defense): 
          self.name = name 
