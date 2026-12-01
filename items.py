@@ -21,13 +21,15 @@ class Item:
         item_type (str): healing, weapon, utility
         value (int): effect strength
         description (str): item description
+        art (str): ASCII artwork
     """
 
-    def __init__(self, name, item_type, value, description):
+    def __init__(self, name, item_type, value, description, art):
         self.name = name
         self.item_type = item_type
         self.value = value
         self.description = description
+        self.art = art
 
     def use(self, player):
         """
@@ -35,12 +37,12 @@ class Item:
 
         Returns:
             bool: 
-            True = remove item from inventory
-            False = keep item
+                True = remove item from inventory
+                False = keep item
         """
 
         if self.item_type == "healing":
-            
+
             print (f"\nYou drink the {self.name}...")
             player.heal(self.value)
 
@@ -73,6 +75,7 @@ class Item:
             """
 
             return (
+                f"{self.art}\n"
                 f"{self.name}\n"
                 f"Type: {self.item_type}\n"
                 f"{self.description}"
@@ -90,21 +93,60 @@ SMALL_POTION = Item(
     "Small Potion",
     "healing",
     20,
-    "A cracked vial containing a red liquid."
+    "A cracked vial containing a red liquid.",
+    r"""
+
+   _____
+  `.___,'
+   (___)
+   <   >
+    ) (
+   /`-.\
+  /     \
+ / _    _\
+:,' `-.' `:
+|         |
+:         ;
+ \       /
+  `.___.' 
+"""
 )
 
 LARGE_POTION = Item(
     "Large Potion",
     "healing",
     50,
-    "A potent healing elixir."
+    "A potent healing elixir.",
+    r"""
+
+   .
+  .
+ . .
+  ...
+\~~~~~/
+ \   /
+  \ /
+   V
+   |
+   |
+  ---
+"""
 )
 
 MOLDY_BREAD = Item(
      "Moldy Bread",
      "healing",
      10,
-     "Questionably edible, but restores a little health."
+     "Questionably edible, but restores a little health.",
+     r"""
+
+  _.-''''-._
+.' *  ~  o  '.
+(  +  *   ~  )
+ 
+ | ~  *  o  |
+ |__________|
+"""
 )
 
 
@@ -116,21 +158,47 @@ RUSTY_DAGGER = Item(
      "Rusty Dagger",
      "weapon",
      3,
-     "An old blade spotted with rust."
+     "An old blade spotted with rust.",
+     r"""
+
+     .-.
+     |-|
+     |-|
+  .--^-^--.
+  :_______:
+    | |*|
+    |.~/|
+    |*.-|
+     \*/
+      V
+"""
 )
 
 IRON_SWORD = Item(
      "Iron Sword",
      "weapon",
      8,
-     "A sturdy sword once carried by a guard."
+     "A sturdy sword once carried by a guard.",
+     r"""
+
+      /| ________________
+O|===|* >________________>
+      \|
+"""
 )
 
 RAT_CLEAVER = Item(
      "Rat Cleaver",
      "weapon",
      12,
-     "A brutal chopping blade stained with age."
+     "A brutal chopping blade stained with age.",
+     r"""
+
+          ___________
+         | ~  *   o  |
+.--------|  .   ~  * |
+'--------|_*__~____._|
+"""
 )
 
 
@@ -142,21 +210,64 @@ OLD_KEY = Item(
      "Old Key",
      "utility",
      0,
-     "A tarnished brass key."
+     "A tarnished brass key.",
+     r"""
+
+  .---.
+ / *  |\_______~________
+| ()  | __._____   _   _)
+ \  ~ |/        | | | |
+  `---'         "-" |_|
+"""
 )
 
 TORCH = Item(
      "Torch",
      "utility",
      0,
-     "Its flame keeps the darkness at bay."
+     "Its flame keeps the darkness at bay.",
+     r"""
+
+   ,,;;;;;,,
+ ,;;:::::::;;,
+,;;::' , ':::;,
+;;::  /(   ::;;
+;;:: |  \  ::;;
+';;::.\c/.::;;'
+ ';:::'-,:::;'
+   '';| |;''
+      '-,
+      | |
+      '-,
+      | |
+      '-,
+      | |
+      '-,
+      | |
+     /`"`\
+  .-'.  _.'-.
+ `._  `    _.'
+    `"---"`
+"""
 )
 
 STRANGE_COIN = Item(
      "Strange Coin",
      "utility",
      0,
-     "A Coin etched with symbols that seem to move."
+     "A strange coin etched with symbols that seem to move.",
+     r"""
+                    ______________
+       __,.,---'''''              '''''---..._
+    ,-'    /\    .....:::''::.:    <>         '`-.
+   '     o   ...:::... /_\ \ / ...  +   '          `
+  |                                                |
+  |    x     ''':::'''  *  o  '   /\  .            |
+   '-.._   <>     ''''':::..::':     \ /    __,,-'
+      '-.._''`---.....______________.....---''__,,-'
+           ''`---.....______________.....---''
+
+"""
 )
 
 
@@ -185,30 +296,64 @@ def use_item(player, item_name):
 
 
 def inspect_item(player, item_name):
-     """
-     Display information about an item.
-     """
+    """
+    Display information about an item.
+    """
 
-     for item in player.inventory:
-
+    for item in player.inventory:
         if item.name.lower() == item_name.lower():
+            print("\n" + "=" * 40)
+            print(item.inspect())
+            print("=" * 40)
+            return True
 
-             print()
-             print(item.inspect())
-
-             return True
-
-        print(f"\nYou do not possess '(item_name)'.")
-        return False
+    print(f"\nYou do not possess '{item_name}'.")
+    return False
 
 
-     def create_test_inventory():
-          """
-          Starter inventory for testing.
-          """
+def create_test_inventory():
+    """
+    Starter inventory for testing.
+    """
 
-          return [
-               SMALL_POTION,
-               MOLDY_BREAD,
-               RUSTY_DAGGER
-          ]
+    return [
+        SMALL_POTION,
+        MOLDY_BREAD,
+        RUSTY_DAGGER
+        ]
+
+# test code here
+if __name__ == "__main__":
+      
+      class TestPlayer:
+
+        def __init__(self):
+            self.health = 50
+            self.max_health = 100
+            self.atk = 10
+            self.inventory = []
+
+        def heal(self, amount):
+            self.health = min(self.max_health, self.health + amount)
+            print (f"Healed to {self.health}/{self.max_health}")
+
+      player = TestPlayer ()
+
+      #Add every item to inventory
+      player.inventory.append(SMALL_POTION)
+      player.inventory.append(LARGE_POTION)
+      player.inventory.append(MOLDY_BREAD)
+      player.inventory.append(RUSTY_DAGGER)
+      player.inventory.append(IRON_SWORD)
+      player.inventory.append(RAT_CLEAVER)
+      player.inventory.append(OLD_KEY)
+      player.inventory.append(TORCH)
+      player.inventory.append(STRANGE_COIN)
+
+      print("\n=== ITEM INSPECTION TEST ===\n")
+
+      for item in player.inventory:
+
+          print(f"\nInspecting: {item.name}")
+
+          inspect_item(player, item.name)
