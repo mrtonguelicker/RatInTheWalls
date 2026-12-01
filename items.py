@@ -86,19 +86,19 @@ class Item:
 # HEALING ITEMS
 # ================================================
 
-    SMALL_POTION = Item(
-        "Small Potion",
-        "healing",
-        20,
-        "A cracked vial containing a red liquid."
-    )
+SMALL_POTION = Item(
+    "Small Potion",
+    "healing",
+    20,
+    "A cracked vial containing a red liquid."
+)
 
-    LARGE_POTION = Item(
-        "Large Potion",
-        "healing",
-        50,
-        "A potent healing elixir."
-    )
+LARGE_POTION = Item(
+    "Large Potion",
+    "healing",
+    50,
+    "A potent healing elixir."
+)
 
 MOLDY_BREAD = Item(
      "Moldy Bread",
@@ -109,7 +109,7 @@ MOLDY_BREAD = Item(
 
 
 # ================================================
-# Weapons
+# WEAPONS
 # ================================================
 
 RUSTY_DAGGER = Item(
@@ -156,5 +156,59 @@ STRANGE_COIN = Item(
      "Strange Coin",
      "utility",
      0,
-     "A Coin etched wuth symbols that seem to move."
+     "A Coin etched with symbols that seem to move."
 )
+
+
+# ================================================
+# ITEM FUNCTIONS
+# ================================================
+
+def use_item(player, item_name):
+    """
+    Uses an item from the player's inventory.
+    """
+
+    for item in player.inventory:
+
+         if item.name.lower() == item_name.lower():
+
+              consumed = item.use(player)
+
+              if consumed:
+                   player.inventory.remove(item)
+
+              return True
+
+    print (f"\nYou do not possess '{item_name}'.")
+    return False
+
+
+def inspect_item(player, item_name):
+     """
+     Display information about an item.
+     """
+
+     for item in player.inventory:
+
+        if item.name.lower() == item_name.lower():
+
+             print()
+             print(item.inspect())
+
+             return True
+
+        print(f"\nYou do not possess '(item_name)'.")
+        return False
+
+
+     def create_test_inventory():
+          """
+          Starter inventory for testing.
+          """
+
+          return [
+               SMALL_POTION,
+               MOLDY_BREAD,
+               RUSTY_DAGGER
+          ]
