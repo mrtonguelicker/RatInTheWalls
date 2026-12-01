@@ -170,6 +170,10 @@ def game_loop():
 
 def main():
     # start of the game and get player name
+    print("=" * 50)
+    print("        RAT IN THE WALLS")
+    print("=" * 50)
+    print()
 
     name = input ("Enter your name, adventurer: ")
     if not name: 
@@ -180,6 +184,7 @@ def main():
     print(f"\nWelcome, {player.name}. You feel the walls watching you...")
 
     # start game loop 
-    # game_loop(player)
+    game_loop(player)
      
-    return
+if __name__ == "__main__": 
+    main()
