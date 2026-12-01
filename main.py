@@ -106,8 +106,67 @@ def game_loop():
                 quit           - Exit game
            ''' 
     while player.is_alive():
-        ## TODO: print current room description and handle player inputs
-        return 
+
+        # print room info 
+        if player.current_room:
+            print(player.current_room)
+        
+        print(f"\n[{player}]")
+        user_input = input ("> ")
+        action, target = parse_command(user_input)
+
+        if action is None: 
+            continue
+
+        elif action == "help": 
+            print("Commands:")
+            print("  go <direction>  - Move north/south/east/west")
+            print("  look            - Look around the room")
+            print("  inventory       - Check your inventory")
+            print("  take <item>     - Pick up an item")
+            print("  attack          - Attack an enemy in the room")
+            print("  heal            - Use a health potion")
+            print("  quit            - Exit the game")
+
+        elif action == "go": 
+            if not target: 
+                print("Go where? (north, south, east, west)")
+            else: 
+                #TODO: room connections 
+                print("You try to go to {target}...")
+
+        elif action == "look": 
+            #TODO: descriptions, items and emenies around the player
+            print("You look around and see....")
+
+        elif action == "inventory":
+            player.show_inventory()
+        
+        elif action == "take": 
+            if not target: 
+                print("Take what?")
+            else: 
+                #TODO: pick up item from room when items is done
+                print ("You look for {target}....")
+
+        elif action == "attack": 
+            # TODO: start combat when combat and enemy are done 
+            print("There's nothing to fight here")
+        
+        elif action == "heal": 
+            # chevck for potion 
+            # TODO: proper item check when items.py is ready 
+            if not player.inventory: 
+                print("You got nothing to heal with.")
+            else: 
+                player.heal(20)
+        
+        elif action == "quit": 
+            print("Thanks for playing. Bye for now...")
+            sys.exit()
+
+        else: 
+            print(f"Unknown command: '{action}'. Type 'help' for options.")
 
 def main():
     # start of the game and get player name
