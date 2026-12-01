@@ -67,7 +67,7 @@ class Item:
 
             return False
 
-        def inspect(self):
+    def inspect(self):
             """
             Return a formatted item description.
             """
@@ -78,23 +78,83 @@ class Item:
                 f"{self.description}"
             )
 
-        def 
+    def __str__(self):
+         return self.name
 
 
-    # ================================================
-    # HEALING ITEMS
-    # ================================================
+# ================================================
+# HEALING ITEMS
+# ================================================
 
     SMALL_POTION = Item(
         "Small Potion",
         "healing",
         20,
-        "Restores 20 HP."
+        "A cracked vial containing a red liquid."
     )
 
     LARGE_POTION = Item(
         "Large Potion",
         "healing",
         50,
-        "Restores 50 HP."
+        "A potent healing elixir."
     )
+
+MOLDY_BREAD = Item(
+     "Moldy Bread",
+     "healing",
+     10,
+     "Questionably edible, but restores a little health."
+)
+
+
+# ================================================
+# Weapons
+# ================================================
+
+RUSTY_DAGGER = Item(
+     "Rusty Dagger",
+     "weapon",
+     3,
+     "An old blade spotted with rust."
+)
+
+IRON_SWORD = Item(
+     "Iron Sword",
+     "weapon",
+     8,
+     "A sturdy sword once carried by a guard."
+)
+
+RAT_CLEAVER = Item(
+     "Rat Cleaver",
+     "weapon",
+     12,
+     "A brutal chopping blade stained with age."
+)
+
+
+# ================================================
+# UTILITY ITEMS
+# ================================================
+
+OLD_KEY = Item(
+     "Old Key",
+     "utility",
+     0,
+     "A tarnished brass key."
+)
+
+TORCH = Item(
+     "Torch",
+     "utility",
+     0,
+     "Its flame keeps the darkness at bay."
+)
+
+STRANGE_COIN = Item(
+     "Strange Coin",
+     "utility",
+     0,
+     "A Coin etched wuth symbols that seem to move."
+)
