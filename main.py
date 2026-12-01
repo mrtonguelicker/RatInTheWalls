@@ -42,7 +42,7 @@ class Player:
     def heal(self, amount): 
         # self explanatory, heal the player by a a given amount
 
-        self.health = min(self.max_health, self.max_health + amount)
+        self.health = min(self.max_health, self.health + amount)
 
         print(f"{self.name} has healed for {amount} HP. ({self.health}/{self.max_health})")
 
@@ -73,9 +73,9 @@ class Player:
         return f"{self.name} - HP: {self.health}/{self.max_health}"
 
     
-def parse_command(input): 
+def parse_command(user_input): 
     # action = first word, everything else is what the action should be directed towards
-    words = input.strip().lower().split()
+    words = user_input.strip().lower().split()
 
     if not words: 
         return(None, None)
@@ -85,7 +85,7 @@ def parse_command(input):
 
     # takes "words", and joins everything except the first word in a string called "target"
     if len(words) > 1: 
-        target.join(words[1:])
+        target = " ".join(words[1:])
     else: 
         target = None
     
