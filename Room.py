@@ -8,6 +8,6 @@ def is_valide_chest(choice):
 def check_chest(choice):
   """Check whether the player's selected choice has the golden key"""
   if choice == "3":
-    return = "golden key"
+    return "golden key"
   else:
-    return = "Sorry, this chest is empty please try again"
+    return "Sorry, this chest is empty please try again"
