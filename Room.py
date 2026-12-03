@@ -137,4 +137,5 @@ def create_rooms():
         "skeleton": skeleton,
         "mystery": mystery,
     }
-  
+
+    return rooms
