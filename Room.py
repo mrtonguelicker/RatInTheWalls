@@ -1,13 +1,17 @@
-Treasure room
-"""PLayers enter to room to find 1 of 3 chest to find the golden key to exit the room"""
+"""
+Room.py
 
-def is_valide_chest(choice):
-  """Check whether the player's choice is valid."""
-  return choice in ["1", "2", "3"]
+Handles:
+- Room creation
+- Room descriptions
+- Room connections
+- Enemies and Items
+- Room challenges
+"""
 
-def check_chest(choice):
-  """Check whether the player's selected choice has the golden key"""
-  if choice == "3":
-    return "golden key"
-  else:
-    return "Sorry, this chest is empty please try again"
+from items import TORCH, OLD_KEY, STRANG_COIN
+from enemies import Skeleton
+
+class Room:
+  """Represent a room that the player can explore."""
+  def __init__(self, name, description, connection=None, enemy=None, item=None, is_shop=False,):
