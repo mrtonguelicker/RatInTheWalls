@@ -5,21 +5,7 @@ handles turn based combat between the player and enemies.
 """
 
 import random
-
-#temporary enemy class for testing
-#remove when actual enemy class is made
-class Enemy:
-    def __init__(self, name, health, atk, defense): 
-         self.name = name 
-         self.health = health
-         self.atk = atk 
-         self.defense = defense
-
-    def is_alive(self): 
-        return self.health > 0
-    
-    def take_damage(self, amount): 
-        self.health = max (0, self.health - amount)
+from enemies import Enemy
 
 def calculate_damage(attacker_atk, defender_def): 
     # random damage, minimum is 1
@@ -29,6 +15,8 @@ def calculate_damage(attacker_atk, defender_def):
     return max(1, damage)
 
 def combat(player, enemy): 
+    if enemy.ascii_art: 
+        print(enemy.ascii_art)
     print(f"\nA {enemy.name} appears!")
     print(f"{enemy.name} - HP: {enemy.health}")
     
