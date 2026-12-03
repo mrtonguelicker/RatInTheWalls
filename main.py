@@ -154,7 +154,7 @@ def game_loop(player):
 
         elif action == "attack": 
             # TODO: start combat when combat and enemy are done 
-            ### slotting in combat and temporary enemy class
+            ### temporary enemy until rooms are defined
             
             enemy = FatRat()
             won = combat(player, enemy)
