@@ -24,6 +24,6 @@ class Room:
     self.item = item
     self.is_shop = is_shop
 
-#ROOM FUNCTION
+#GENERAL ROOM FUNCTION
 
     
