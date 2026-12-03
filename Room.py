@@ -13,8 +13,8 @@ from items import TORCH, OLD_KEY, STRANGE_COIN
 from enemies import Skeleton
 
 class Room:
-  """Represent a room that the player can explore."""
-  def __init__(self, name, description, connection=None, enemy=None, item=None, is_shop=False,):
+    """Represent a room that the player can explore."""
+    def __init__(self, name, description, connection=None, enemy=None, item=None, is_shop=False,):
 
     """Create a room with its own information and features."""
     self.name = name
@@ -32,11 +32,11 @@ def has_item(player, item_name):
   
     for item in player.inventory:
         if item.name,lower() == item_name.lower():
-           return True
+            return True
     return False
 
 
-#ROOM CHALLENGES
+#DARK ROOM
 #-----------------------------------------------------
 
 def dark_room(player):
@@ -54,7 +54,7 @@ def dark_room(player):
 def locked_room(player):
     """Check whether the player has an Old Key to unlock the door."""
     if has_item(player, OLD_KEY.name):
-         return "You use the Old Key. The door unlocks!"
+        return "You use the Old Key. The door unlocks!"
 
     return "The door is locked. You need an Old Key to unlock the door."
 
@@ -73,7 +73,7 @@ def skeleton_room():
 def mystery_room(player):
     """Reveal a puzzle clude if the player has the Strange Coin."""
     if has_item(player, STRANGE_COIN.name):
-         return "The Strange Coin reveals a clue: the correct symbol is the star."
+        return "The Strange Coin reveals a clue: the correct symbol is the star."
 
     return "The symbols are mysteries. You need the Strange Coin for a clue."
 
