@@ -49,4 +49,22 @@ def locked_room(player):
 #SKELETON ROOM
 #----------------------------------------------------
 
-    
+def skeleton_room():
+  """Create a Skeleton enemy for the player to fight."""
+  return Skeleton()
+
+
+#MYSTERY ROOM
+#----------------------------------------------------
+
+def mystery_room(player):
+  """Reveal a puzzle clude if the player has the Strange Coin."""
+  if has_item(player, STRANGE_COIN.name):
+    return "The Strange Coin reveals a clue: the correct symbol is the star."
+
+  return "The symbols are mysteries. You need the Strange Coin for a clue."
+
+def check_mystery_answer(answer):
+  """Check whether the player's puzzle answer is correct."""
+  return answer.lower().strip() == "star"
+
