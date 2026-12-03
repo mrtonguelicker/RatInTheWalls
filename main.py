@@ -1,6 +1,8 @@
 import random
 import sys
-from combat import combat, Enemy
+from combat import combat, calculate_damage
+from enemies import Skeleton, FatRat, DarkKnight, Dragon
+from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER
 
 class Player: 
     
@@ -154,19 +156,17 @@ def game_loop(player):
             # TODO: start combat when combat and enemy are done 
             ### slotting in combat and temporary enemy class
             
-            enemy = Enemy("Fat Rat", 30, 7, 2)
+            enemy = FatRat()
             won = combat(player, enemy)
             if not won and not player.is_alive(): 
                 break
-            #print("There's nothing to fight here")
         
         elif action == "heal": 
-            # chevck for potion 
-            # TODO: proper item check when items.py is ready 
+            # chevck for potion  
             if not player.inventory: 
                 print("You got nothing to heal with.")
             else: 
-                player.heal(20)
+                use_item(player, "Small Potion")
         
         elif action == "quit": 
             print("Thanks for playing. Bye for now...")
