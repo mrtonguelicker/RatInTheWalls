@@ -25,5 +25,28 @@ class Room:
     self.is_shop = is_shop
 
 #GENERAL ROOM FUNCTION
+#---------------------------------------------------
+
+def dark_room(player):
+  """Check whether the player has a torch to see the exit."""
+  if has_item(player, TORCH.name):
+    return "You use your Torch and find the exit!"
+
+  return "It is too dark! You need a Torch to fing the exit."
+
+
+#LOCKED ROOM
+#---------------------------------------------------
+
+def locked_room(player):
+  """Check whether the player has an Old Key to unlock the door."""
+  if has_item(player, OLD_KEY.name):
+    return "You use the Old Key. The door unlocks!"
+
+  return "The door is locked. You need an Old Key to unlock the door."
+
+
+#SKELETON ROOM
+#----------------------------------------------------
 
     
