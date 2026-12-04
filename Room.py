@@ -29,7 +29,7 @@ class Room:
 #---------------------------------------------------
 
 def has_item(player, item_name):
-    """Check wether the player has a specific item."""
+    """Check whether the player has a specific item."""
   
     for item in player.inventory:
         if item.name.lower() == item_name.lower():
@@ -44,7 +44,7 @@ def dark_room(player):
     """Check whether the player has a torch to see the exit."""
       
     if has_item(player, TORCH.name):
-         return "You use your Torch and find the exit!"
+        return "You use your Torch and find the exit!"
       
     return "It is too dark! You need a Torch to find the exit."
 
@@ -72,7 +72,7 @@ def skeleton_room():
 #----------------------------------------------------
 
 def mystery_room(player):
-    """Reveal a puzzle clude if the player has the Strange Coin."""
+    """Reveal a puzzle clue if the player has the Strange Coin."""
     if has_item(player, STRANGE_COIN.name):
         return "The Strange Coin reveals a clue: the correct symbol is the star."
 
