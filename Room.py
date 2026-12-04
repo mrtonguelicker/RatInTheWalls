@@ -14,9 +14,10 @@ from enemies import Skeleton
 
 class Room:
     """Represent a room that the player can explore."""
-    def __init__(self, name, description, connections=None, enemy=None, item=None, is_shop=False,):
-
-    """Create a room with its own information and features."""
+    def __init__(self, name, description, connections=None,
+                 enemy=None, item=None, is_shop=False):
+        """Create a room with its own information and features."""
+                     
         self.name = name
         self.description = description
         self.connections = connections if connections is not None else {}
