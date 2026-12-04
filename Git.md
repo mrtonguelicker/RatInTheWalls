@@ -71,11 +71,6 @@ Every time you sit down to code, follow this:
 
 6. Once approved, click "Merge pull request" and then "Confirm merge".
 
-7. After merging, you can delete the branch on GitHub (it'll offer a button). Then locally:
-```bash
-git checkout main
-git pull
-```
 
 ## Common Problems
 
