@@ -14,15 +14,15 @@ from enemies import Skeleton
 
 class Room:
     """Represent a room that the player can explore."""
-    def __init__(self, name, description, connection=None, enemy=None, item=None, is_shop=False,):
+    def __init__(self, name, description, connections=None, enemy=None, item=None, is_shop=False,):
 
     """Create a room with its own information and features."""
-    self.name = name
-    self.description = description
-    self.connections = connections if connections is not None else {}
-    self.enemy = enemy
-    self.item = item
-    self.is_shop = is_shop
+        self.name = name
+        self.description = description
+        self.connections = connections if connections is not None else {}
+        self.enemy = enemy
+        self.item = item
+        self.is_shop = is_shop
 
 #GENERAL ROOM FUNCTION
 #---------------------------------------------------
@@ -31,7 +31,7 @@ def has_item(player, item_name):
     """Check wether the player has a specific item."""
   
     for item in player.inventory:
-        if item.name,lower() == item_name.lower():
+        if item.name.lower() == item_name.lower():
             return True
     return False
 
@@ -45,7 +45,7 @@ def dark_room(player):
     if has_item(player, TORCH.name):
          return "You use your Torch and find the exit!"
       
-    return "It is too dark! You need a Torch to fing the exit."
+    return "It is too dark! You need a Torch to find the exit."
 
 
 #LOCKED ROOM
