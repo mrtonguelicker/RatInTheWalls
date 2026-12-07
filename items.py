@@ -7,7 +7,7 @@ Handles:
 - Item creation
 - Healing items
 - Weapon items
-- Armour items
+- Armor items
 - Utility items
 - Inventory item usage
 """
@@ -58,14 +58,14 @@ class Item:
 
             return False
 
-        elif self.item_type == "armour":
+        elif self.item_type == "armor":
 
             player.defense += self.value
 
-        print(f"\nYou equip the {self.name}.")
-        print(f"Defense increased by {self.value}.")
-
-        return False
+            print(f"\nYou equip the {self.name}.")
+            print(f"Defense increased by {self.value}.")
+            
+            return False
 
         elif self.item_type == "utility":
 
