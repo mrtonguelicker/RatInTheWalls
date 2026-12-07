@@ -3,6 +3,7 @@ import sys
 from combat import combat, calculate_damage
 from enemies import Skeleton, FatRat, DarkKnight, Dragon
 from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER
+from Room import create_rooms, dark_room, locked_room, skeleton_room, mystery_room, check_mystery_answer
 
 class Player: 
     
@@ -134,13 +135,25 @@ def game_loop(player):
         elif action == "go": 
             if not target: 
                 print("Go where? (north, south, east, west)")
+            elif target in player.current_room.connections: 
+                player.current_room = player.current_room.connections[target]
+                print("You go to {target}.")
             else: 
-                #TODO: room connections 
-                print("You try to go to {target}...")
+                print(f"You can't reach {target} from here.")
 
         elif action == "look": 
-            #TODO: descriptions, items and emenies around the player
+            room = player.current_room
+            print(f"\n{room.name}")
+            print(room.description)
+            
             print("You look around and see....")
+
+            if room.connections: 
+                print("Exits: " + ", ".join(room.connections.keys()))
+            if room.item: 
+                print(f"You see: {room.item.name}")
+            if room.enemy: 
+                print(f"A {room.enemy.name} is here!")
 
         elif action == "inventory":
             player.show_inventory()
@@ -148,18 +161,21 @@ def game_loop(player):
         elif action == "take": 
             if not target: 
                 print("Take what?")
-            else: 
-                #TODO: pick up item from room when items is done
-                print ("You look for {target}....")
+            elif player.current_room.item and player.current_room.item.name.lower() == target:
+                player.add_item(player.current_room.item)
+                player.current_room.item = None
+            else:
+                print("There's no {target} here.")
 
         elif action == "attack": 
-            # TODO: start combat when combat and enemy are done 
-            ### temporary enemy until rooms are defined
-            
-            enemy = FatRat()
-            won = combat(player, enemy)
-            if not won and not player.is_alive(): 
-                break
+            if player.current_room.enemy and player.current_room.enemy.is_alive():
+                won = combat(player, player.current_room.enemy)
+                if won: 
+                    player.current_room.enemy = None
+                elif not player.is_alive():
+                    break
+            else: 
+                print("There's nothing to fight here.") 
         
         elif action == "heal": 
             # chevck for potion  
@@ -188,6 +204,12 @@ def main():
     name_stripped = name.strip()
 
     player = Player(name_stripped)
+    player.inventory.append(SMALL_POTION)
+    player.inventory.append(RUSTY_DAGGER)
+
+    rooms = create_rooms()
+    player.current_room = rooms["dark"]
+
     print(f"\nWelcome, {player.name}. You feel the walls watching you...")
 
     # start game loop 
