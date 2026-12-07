@@ -1,25 +1,30 @@
 # RatInTheWalls
 
-A text-based dungeon crawer built in python for COMP 1110 at Thomson Rivers University. 
+A text-based dungeon crawler built in python for COMP 1110 at Thompson Rivers University. 
 
 ## About
 
-...
+RatInTheWalls is a turn-based dungeon crawler where you explore rooms, and battle different creatures around the map.
 
 ## How to Play
 
 ```bash 
 python main.py
 ```
-Obviously Non-funtional right now.  
+Non-functional right now.  
 
 ### Commands 
 
-| Command | Action | 
-|---------|--------|
-...
-...
-...
+| Command         | Action                          |
+|-----------------|---------------------------------|
+| `go <direction>`| Move to a connected room        |
+| `look`          | Look around the current room    |
+| `inventory`     | Show your items                 |
+| `take <item>`   | Pick up an item in the room     |
+| `attack`        | Fight an enemy in the room      |
+| `heal`          | Use a Small Potion to heal      |
+| `help`          | Show available commands         |
+| `quit`          | Exit the game                   |
 
 
 
@@ -31,7 +36,7 @@ TBA
 ```bash 
 pytest test_game.py
 ```
-Again, non-funtional as of now.
+Non-funtional as of now.
 
 ## Team 
 - Pragyay 
