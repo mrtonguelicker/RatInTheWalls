@@ -7,6 +7,7 @@ Handles:
 - Item creation
 - Healing items
 - Weapon items
+- Armour items
 - Utility items
 - Inventory item usage
 """
@@ -56,6 +57,15 @@ class Item:
             print(f"Attack increased by {self.value}.")
 
             return False
+
+        elif self.item_type == "armour":
+
+            player.defense += self.value
+
+        print(f"\nYou equip the {self.name}.")
+        print(f"Defense increased by {self.value}.")
+
+        return False
 
         elif self.item_type == "utility":
 
@@ -201,6 +211,27 @@ RAT_CLEAVER = Item(
 """
 )
 
+# ================================================
+# ARMOR
+# ================================================
+
+CHAINMAIL_ARMOR = Item(
+    "Chainmail Armor",
+    "armor",
+    5,
+    "A shirt of interlocking metal rings that offers solid protection.",
+    r"""
+     __.-.__.-.__
+   .'\ '-.__.-' /'.
+  /  | oOoOoOoO |  \
+ /   | OoOoOoOo |   \
+ '-._/ oOoOoOoO \_.-'
+     | OoOoOoOo |
+     | oOoOoOoO |
+     '._oOoOoO_.'
+"""
+    )
+
 
 # ================================================
 # UTILITY ITEMS
@@ -322,38 +353,3 @@ def create_test_inventory():
         RUSTY_DAGGER
         ]
 
-# test code here (will remove, just testing things)
-if __name__ == "__main__":
-      
-      class TestPlayer:
-
-        def __init__(self):
-            self.health = 50
-            self.max_health = 100
-            self.atk = 10
-            self.inventory = []
-
-        def heal(self, amount):
-            self.health = min(self.max_health, self.health + amount)
-            print (f"Healed to {self.health}/{self.max_health}")
-
-      player = TestPlayer ()
-
-      #Add every item to inventory
-      player.inventory.append(SMALL_POTION)
-      player.inventory.append(LARGE_POTION)
-      player.inventory.append(MOLDY_BREAD)
-      player.inventory.append(RUSTY_DAGGER)
-      player.inventory.append(IRON_SWORD)
-      player.inventory.append(RAT_CLEAVER)
-      player.inventory.append(OLD_KEY)
-      player.inventory.append(TORCH)
-      player.inventory.append(STRANGE_COIN)
-
-      print("\n=== ITEM INSPECTION TEST ===\n")
-
-      for item in player.inventory:
-
-          print(f"\nInspecting: {item.name}")
-
-          inspect_item(player, item.name)
