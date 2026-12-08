@@ -85,7 +85,7 @@ def parse_command(user_input):
         return(None, None)
 
     action = words[0]
-    target = " " 
+    target = None
 
     # takes "words", and joins everything except the first word in a string called "target"
     if len(words) > 1: 
@@ -137,7 +137,7 @@ def game_loop(player):
                 print("Go where? (north, south, east, west)")
             elif target in player.current_room.connections: 
                 player.current_room = player.current_room.connections[target]
-                print("You go to {target}.")
+                print(f"You go to {target}.")
             else: 
                 print(f"You can't reach {target} from here.")
 
@@ -145,8 +145,6 @@ def game_loop(player):
             room = player.current_room
             print(f"\n{room.name}")
             print(room.description)
-            
-            print("You look around and see....")
 
             if room.connections: 
                 print("Exits: " + ", ".join(room.connections.keys()))
@@ -165,7 +163,7 @@ def game_loop(player):
                 player.add_item(player.current_room.item)
                 player.current_room.item = None
             else:
-                print("There's no {target} here.")
+                print(f"There's no {target} here.")
 
         elif action == "attack": 
             if player.current_room.enemy and player.current_room.enemy.is_alive():
