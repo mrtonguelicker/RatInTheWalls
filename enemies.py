@@ -34,7 +34,7 @@ class Skeleton(Enemy):
             description="A rattling skeleton armed with a rusty sword.",
             health=30,
             attack=8,
-            defense=2,
+            defense=3,
             loot=10,
             ascii_art=r"""
    .-.
@@ -51,9 +51,9 @@ class FatRat(Enemy):
         super().__init__(
             name="Fat Rat",
             description="A giant sewer rat with sharp teeth.",
-            health=20,
-            attack=5,
-            defense=1,
+            health=15,
+            attack=4,
+            defense=2,
             loot=5,
             ascii_art=r"""
   (\__/)
@@ -68,9 +68,9 @@ class DarkKnight(Enemy):
         super().__init__(
             name="Dark Knight",
             description="A corrupted knight guarding the throne room.",
-            health=60,
-            attack=12,
-            defense=5,
+            health=40,
+            attack=10,
+            defense=4,
             loot=30,
             ascii_art=r"""
     /\
@@ -88,9 +88,9 @@ class Dragon(Enemy):
         super().__init__(
             name="Dragon",
             description="The final boss. A massive fire-breathing dragon.",
-            health=120,
-            attack=20,
-            defense=8,
+            health=80,
+            attack=15,
+            defense=6,
             loot=100,
             ascii_art=r"""
               / \__
