@@ -159,6 +159,17 @@ def game_loop(player):
                     if not has_item(player, "Torch"):
                         print(f"You stumble back to {previous_room.name}.")
                         player.current_room = previous_room
+
+                # mystery room check
+                elif next_room.name == "Mystery Room": 
+                    result = mystery_room(player)
+                    print(result)
+                    if has_item(player, "Strange Coin"):
+                        answer = input("Enter the symbol: ").strip()
+                        if check_mystery_answer(answer): 
+                            print("The walls open. You solved the mystery!")
+                        else: 
+                            print("Nothing happens. The symbols remain a mystery.")
             else: 
                 print(f"You can't reach {target} from here.")
 
@@ -227,7 +238,7 @@ def main():
     player.inventory.append(RUSTY_DAGGER)
 
     rooms = create_rooms()
-    player.current_room = rooms["dark"]
+    player.current_room = rooms["entrance"]
 
     print(f"\nWelcome, {player.name}. You feel the walls watching you...")
 
