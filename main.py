@@ -138,8 +138,17 @@ def game_loop(player):
             elif target in player.current_room.connections: 
                 previous_room = player.current_room
                 next_room = player.current_room.connections[target]
-                player.current_room = next_room
                 
+                # locked room check 
+                if next_room.name == "Locked Room": 
+                    result = locked_room(player)
+                    print(result)
+                    
+                    if not has_item(player, "Old Key"):
+                        continue
+                
+                # move player to target 
+                player.current_room = next_room
                 print(f"You go to {next_room.name}.")
 
                 #dark room check
