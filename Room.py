@@ -10,7 +10,7 @@ Handles:
 """
 
 from items import TORCH, OLD_KEY, STRANGE_COIN
-from enemies import Skeleton
+from enemies import Skeleton, FatRat, DarkKnight, Dragon
 
 class Room:
     """Represent a room that the player can explore."""
@@ -74,7 +74,7 @@ def skeleton_room():
 def mystery_room(player):
     """Reveal a puzzle clue if the player has the Strange Coin."""
     if has_item(player, STRANGE_COIN.name):
-        return "The Strange Coin reveals a clue: the correct symbol is the star."
+        return "The Strange Coin reveals a clue: Look to the sky when the sun falls and watch thousands take its place."
 
     return "The symbols are mysteries. You need the Strange Coin for a clue."
 
@@ -91,48 +91,57 @@ def create_rooms():
     """Create four rooms and connect their Room objects."""
 
     #Create the rooms
+    entrance = Room(
+        name="Main Hall",
+        description = "A dimly lit hall. A torch flickers on the ground.",
+        item=TORCH,
+    )
+
+    sewers = Room(
+        name="Sewers",
+        description="A damp tunnel. You sense another presence in the dark.",
+        enemy=FatRat(),
+        item=TORCH
+    )
+
     dark = Room(
       name="Dark Room",
       description="A dark room where you can barely see anything.",
+      enemy=DarkKnight(),
+      item=OLD_KEY
     )
   
     locked = Room(
       name="Locked Room", 
-      description="A room with a locked door blocking the exit.",
+      description="A room with a locked door blocking the exit. Scratching sounds come from the corners.",
+      enemy=FatRat(),
     )
 
     skeleton = Room(
       name="Skeleton Room",
-      description="A skeleton is guarding the passage.",
+      description="Bones litter the floor. Something stands in the shadows.",
       enemy=Skeleton(),
+      item=STRANGE_COIN
     )
 
     mystery = Room(
       name="Mystery Room",
-      description="Three mysterious symbols are carved into the wall.",
+      description="You see an intimidating figure guarding three mysterious symbols that are carved into the wall.", 
+      enemy=Dragon()
     )
 
-    #Connect the rooms.
-    dark.connections = {
-        "east": locked,
-    }
-
-    locked.connections = {
-        "west": dark,
-        "south": skeleton,
-    }
-
-    skeleton.connections = {
-        "north": locked,
-        "east": mystery,
-    }
-
-    mystery.connections = {
-        "west": skeleton,
-    }
+    #Connect the rooms
+    entrance.connections = {"north": sewers, "south": dark, "east": skeleton}
+    sewers.connections = {"south": entrance}
+    dark.connections = {"north": entrance, "east": locked}
+    locked.connections = {"west": dark, "east": mystery}
+    skeleton.connections = {"west": entrance, "south": mystery}
+    mystery.connections = {"west": locked, "north": skeleton}
 
     #Put all rooms into a dictionary
     rooms = {
+        "entrance": entrance,
+        "sewers": sewers,
         "dark": dark,
         "locked": locked,
         "skeleton": skeleton,
