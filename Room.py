@@ -25,6 +25,10 @@ class Room:
         self.item = item
         self.is_shop = is_shop
 
+    def __str__(self):
+        """Return the room name and description."""
+        return f"\n--- {self.name} ---"
+
 #GENERAL ROOM FUNCTION
 #---------------------------------------------------
 
@@ -44,7 +48,7 @@ def dark_room(player):
     """Check whether the player has a torch to see the exit."""
       
     if has_item(player, TORCH.name):
-        return "You use your Torch and find the exit!"
+        return "You use your Torch to see what's hiding in the dark."
       
     return "It is too dark! You need a Torch to find the exit."
 
@@ -93,13 +97,12 @@ def create_rooms():
     #Create the rooms
     entrance = Room(
         name="Main Hall",
-        description = "A dimly lit hall. A torch flickers on the ground.",
-        item=TORCH,
+        description = "A dimly lit hall.",
     )
 
     sewers = Room(
         name="Sewers",
-        description="A damp tunnel. You sense another presence in the dark.",
+        description="A damp tunnel. You sense another presence in the dark. A torch flickers on the ground.",
         enemy=FatRat(),
         item=TORCH
     )

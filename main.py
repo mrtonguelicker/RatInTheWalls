@@ -2,7 +2,7 @@ import random
 import sys
 from combat import combat, calculate_damage
 from enemies import Skeleton, FatRat, DarkKnight, Dragon
-from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER
+from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER, IRON_SWORD
 from Room import create_rooms, dark_room, locked_room, skeleton_room, mystery_room, check_mystery_answer, has_item
 
 class Player: 
@@ -13,7 +13,7 @@ class Player:
         name - string: player's chosen name
         health - integer: current health 
         max_health - integer: max health
-        attack - integer: atk power
+        attack - integer: attack power
         defense - integer: def value 
         inventory - list: all the items the player is carrying
         current_room: room that the player is in
@@ -25,7 +25,7 @@ class Player:
         self.name = name 
         self.health = 100 
         self.max_health = 100 
-        self.atk = 10 
+        self.attack = 10 
         self.defense = 5
         self.inventory = []
         self.current_room = None
@@ -96,19 +96,19 @@ def parse_command(user_input):
     return (action, target)
 
 def game_loop(player): 
+    
+    # --help-- 
+    #            go <direction> - Move north/south/east/west
+    #            look           - Look around the room 
+    #            inventory      - Check your inventory 
+    #            take <item>    - Pick up item 
+    #            attack         - Attack an enemy in the room (cruel)
+    #            heal           - Use a HP potion
+    #            quit           - Exit game
+    
     # main game loop
-
     print ("\nType 'help' for a list of commands.\n")
 
-    help = '''
-                go <direction> - Move north/south/east/west
-                look           - Look around the room 
-                inventory      - Check your inventory 
-                take <item>    - Pick up item 
-                attack         - Attack an enemy in the room (cruel)
-                heal           - Use a HP potion
-                quit           - Exit game
-           ''' 
     while player.is_alive():
 
         # print room info 
@@ -161,15 +161,11 @@ def game_loop(player):
                         player.current_room = previous_room
 
                 # mystery room check
-                elif next_room.name == "Mystery Room": 
-                    result = mystery_room(player)
-                    print(result)
-                    if has_item(player, "Strange Coin"):
-                        answer = input("Enter the symbol: ").strip()
-                        if check_mystery_answer(answer): 
-                            print("The walls open. You solved the mystery!")
-                        else: 
-                            print("Nothing happens. The symbols remain a mystery.")
+                elif next_room.name == "Mystery Room":
+                    if next_room.enemy and next_room.enemy.is_alive():
+                        print("A Dragon blocks your path. You must fight it first.") 
+                    else:
+                        trigger_riddle(player)
             else: 
                 print(f"You can't reach {target} from here.")
 
@@ -191,6 +187,8 @@ def game_loop(player):
         elif action == "take": 
             if not target: 
                 print("Take what?")
+            elif player.current_room.enemy and player.current_room.enemy.is_alive():
+                print("You can't grab that with an enemy in the way.")
             elif player.current_room.item and player.current_room.item.name.lower() == target:
                 player.add_item(player.current_room.item)
                 player.current_room.item = None
@@ -202,6 +200,17 @@ def game_loop(player):
                 won = combat(player, player.current_room.enemy)
                 if won: 
                     player.current_room.enemy = None
+                    room_name = player.current_room.name
+                    
+                    if room_name == "Sewers": 
+                        player.add_item(SMALL_POTION)
+                    elif room_name == "Dark Room": 
+                        player.add_item(IRON_SWORD)
+                    elif room_name == "Locked Room": 
+                        player.add_item(SMALL_POTION)
+                    elif room_name == "Mystery Room": 
+                        trigger_riddle(player)
+
                 elif not player.is_alive():
                     break
             else: 
@@ -220,6 +229,19 @@ def game_loop(player):
 
         else: 
             print(f"Unknown command: '{action}'. Type 'help' for options.")
+
+def trigger_riddle(player): 
+    result = mystery_room(player)
+    print(result)
+    if has_item(player, "Strange Coin"):
+        answer = input("Enter the symbol: ").strip()
+        if check_mystery_answer(answer): 
+            print("The walls open. You solved the mystery!")
+            print(f"\nCongratulations, {player.name}. You escaped the walls.")
+            print("Thanks for playing RAT IN THE WALLS!")
+            sys.exit()
+        else: 
+            print("Nothing happens. The symbols remain a mystery.")
 
 def main():
     # start of the game and get player name

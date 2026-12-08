@@ -7,10 +7,10 @@ handles turn based combat between the player and enemies.
 import random
 from enemies import Enemy
 
-def calculate_damage(attacker_atk, defender_def): 
+def calculate_damage(attacker_attack, defender_def): 
     # random damage, minimum is 1
     
-    base = attacker_atk - defender_def
+    base = attacker_attack - defender_def
     damage = base + random.randint(-3, 3)
     return max(1, damage)
 
@@ -29,7 +29,7 @@ def combat(player, enemy):
         choice = input ("Choose: ").strip()
 
         if choice == "1": 
-            dmg = calculate_damage(player.atk, enemy.defense)
+            dmg = calculate_damage(player.attack, enemy.defense)
             enemy.take_damage(dmg)
             print(f"You hit {enemy.name} for {dmg} damage!")
     
@@ -46,7 +46,7 @@ def combat(player, enemy):
         # enemy's turn
         # if enemy is alive
         if enemy.is_alive(): 
-            dmg = calculate_damage(enemy.atk, player.defense)
+            dmg = calculate_damage(enemy.attack, player.defense)
             player.take_damage(dmg)
             print(f"{enemy.name} hits you for {dmg} damage")
             
