@@ -3,7 +3,7 @@ import sys
 from combat import combat, calculate_damage
 from enemies import Skeleton, FatRat, DarkKnight, Dragon
 from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER
-from Room import create_rooms, dark_room, locked_room, skeleton_room, mystery_room, check_mystery_answer
+from Room import create_rooms, dark_room, locked_room, skeleton_room, mystery_room, check_mystery_answer, has_item
 
 class Player: 
     
@@ -136,8 +136,20 @@ def game_loop(player):
             if not target: 
                 print("Go where? (north, south, east, west)")
             elif target in player.current_room.connections: 
-                player.current_room = player.current_room.connections[target]
-                print(f"You go to {target}.")
+                previous_room = player.current_room
+                next_room = player.current_room.connections[target]
+                player.current_room = next_room
+                
+                print(f"You go to {next_room.name}.")
+
+                #dark room check
+                if next_room.name == "Dark Room": 
+                    result = dark_room(player)
+                    print(result)
+
+                    if not has_item(player, "Torch"):
+                        print(f"You stumble back to {previous_room.name}.")
+                        player.current_room = previous_room
             else: 
                 print(f"You can't reach {target} from here.")
 
