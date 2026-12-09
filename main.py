@@ -125,7 +125,7 @@ def game_loop(player):
             continue
 
         elif action == "help": 
-            print("Commands:")
+            print("\nCommands:")
             print("  go <direction>  - Move north/south/east/west")
             print("  look            - Look around the room")
             print("  inventory       - Check your inventory")
@@ -237,7 +237,7 @@ def game_loop(player):
             sys.exit()
 
         else: 
-            print(f"Unknown command: '{action}'. Type 'help' for options.")
+            print(f"\nUnknown command: '{action}'. Type 'help' for options.")
 
 def trigger_riddle(player): 
     """Prompt the mystery room riddle and exit the game on correct answer."""
