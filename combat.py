@@ -4,6 +4,7 @@ combat system for Rat in the Walls.
 handles turn based combat between the player and enemies.
 """
 
+import time
 import random
 from enemies import Enemy
 
@@ -23,6 +24,7 @@ def combat(player, enemy):
     if enemy.ascii_art: 
         print(enemy.ascii_art)
     print(f"\nA {enemy.name} appears!")
+    time.sleep(0.5)
     print(f"{enemy.name} - HP: {enemy.health}")
     
     while player.is_alive() and enemy.is_alive(): 
@@ -36,7 +38,8 @@ def combat(player, enemy):
         if choice == "1": 
             dmg = calculate_damage(player.attack, enemy.defense)
             enemy.take_damage(dmg)
-            print(f"You hit {enemy.name} for {dmg} damage!")
+            print(f"\nYou hit {enemy.name} for {dmg} damage!")
+            time.sleep(0.3)
     
         elif choice == "2": 
             player.heal(15)
@@ -54,12 +57,15 @@ def combat(player, enemy):
             dmg = calculate_damage(enemy.attack, player.defense)
             player.take_damage(dmg)
             print(f"{enemy.name} hits you for {dmg} damage")
+            time.sleep(0.3)
             
 
     if player.is_alive(): 
-        print(f"\nYou defeated the {enemy.name}!")
+        print(f"\nYou defeated the {enemy.name}!\n")
+        time.sleep(0.5)
         return True
     else:
         print("\nGame Over.")
+        time.sleep(1)
         return False 
 

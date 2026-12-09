@@ -1,5 +1,6 @@
 import random
 import sys
+import time
 from combat import combat, calculate_damage
 from enemies import Skeleton, FatRat, DarkKnight, Dragon
 from items import use_item, inspect_item, SMALL_POTION, RUSTY_DAGGER, IRON_SWORD
@@ -48,14 +49,14 @@ class Player:
 
         self.health = min(self.max_health, self.health + amount)
 
-        print(f"{self.name} has healed for {amount} HP.({self.health}/{self.max_health})")
+        print(f"\n{self.name} has healed for {amount} HP.({self.health}/{self.max_health})")
 
     def add_item(self, item): 
         #append item to player's inventory (list)
         
         self.inventory.append(item)
         
-        print(f"Picked up: {item}")
+        print(f"\nPicked up: {item}")
     
     def show_inventory(self): 
         #display current inventory
@@ -154,7 +155,8 @@ def game_loop(player):
                 
                 #move player to target 
                 player.current_room = next_room
-                print(f"You go to {next_room.name}.")
+                print(f"\nYou go to the {next_room.name}.")
+                time.sleep(0.5)
 
                 #dark room check
                 if next_room.name == "Dark Room": 
@@ -163,6 +165,7 @@ def game_loop(player):
 
                     if not has_item(player, "Torch"):
                         print(f"You stumble back to {previous_room.name}.")
+                        time.sleep(0.5)
                         player.current_room = previous_room
 
                 #mystery room check
@@ -176,7 +179,7 @@ def game_loop(player):
 
         elif action == "look": 
             room = player.current_room
-            print(f"\n{room.name}")
+            print(f"\nYou are in the {room.name}.")
             print(room.description)
 
             if room.connections: 
@@ -225,7 +228,7 @@ def game_loop(player):
         elif action == "heal": 
             #check for potion  
             if not player.inventory: 
-                print("You got nothing to heal with.")
+                print("You have nothing to heal with.")
             else: 
                 use_item(player, "Small Potion")
         
@@ -242,14 +245,23 @@ def trigger_riddle(player):
     result = mystery_room(player)
     print(result)
     if has_item(player, "Strange Coin"):
-        answer = input("Enter the symbol: ").strip()
-        if check_mystery_answer(answer): 
-            print("The walls open. You solved the mystery!")
-            print(f"\nCongratulations, {player.name}. You escaped the walls.")
-            print("Thanks for playing RAT IN THE WALLS!")
-            sys.exit()
-        else: 
-            print("Nothing happens. The symbols remain a mystery.")
+        for attempt in range(3):
+            answer = input("Enter the symbol: ").strip()
+            if check_mystery_answer(answer): 
+                print("\nThe wall crumbles open and light floods in. You solved the mystery!")
+                time.sleep(1)
+                print(f"\nCongratulations, {player.name}. You escaped the walls.")
+                time.sleep(1)
+                print("\nThanks for playing RAT IN THE WALLS!")
+                sys.exit()
+        
+            else: 
+                if attempt < 2:
+                    print("Nothing happens. Try again.") 
+                else: 
+                    print("\nNothing happens. The symbols remain a mystery.")
+                    time.sleep(0.3)
+                    print("Perhaps it's best if you come back later.")
 
 def main():
     """Start the game, create the player, and begin the game loop."""
@@ -258,6 +270,7 @@ def main():
     print("        RAT IN THE WALLS")
     print("=" * 50)
     print()
+    time.sleep(1)
 
     name = input("Enter your name, adventurer: ")
     if not name: 
@@ -273,7 +286,8 @@ def main():
     player.current_room = rooms["entrance"]
 
     print(f"\nWelcome, {player.name}. You feel the walls watching you...")
-
+    time.sleep(1)
+    
     #start game loop 
     game_loop(player)
      

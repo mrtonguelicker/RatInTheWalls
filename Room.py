@@ -49,9 +49,9 @@ def dark_room(player):
     """Check whether the player has a torch to see the exit."""
       
     if has_item(player, TORCH.name):
-        return "You use your Torch to see what's hiding in the dark."
+        return "\nYou use your Torch to see what's hiding in the dark."
       
-    return "It is too dark! You need a Torch to find the exit."
+    return "\nIt is too dark! You need a Torch to find the exit."
 
 
 #LOCKED ROOM
@@ -60,9 +60,9 @@ def dark_room(player):
 def locked_room(player):
     """Check whether the player has an Old Key to unlock the door."""
     if has_item(player, OLD_KEY.name):
-        return "You use the Old Key. The door unlocks!"
+        return "\nYou use the Old Key. The door unlocks!"
 
-    return "The door is locked. You need an Old Key to unlock the door."
+    return "\nThe door is locked. You need an Old Key to unlock the door."
 
 
 #SKELETON ROOM
@@ -79,7 +79,7 @@ def skeleton_room():
 def mystery_room(player):
     """Reveal a puzzle clue if the player has the Strange Coin."""
     if has_item(player, STRANGE_COIN.name):
-        return "The Strange Coin reveals a clue: Look to the sky when the sun falls and watch thousands take its place."
+        return "\nThe Strange Coin reveals a clue: Look to the sky when the sun falls and watch thousands take its place."
 
     return "The symbols are mysteries. You need the Strange Coin for a clue."
 
@@ -93,17 +93,17 @@ def check_mystery_answer(answer):
 #-----------------------------------------------------
 
 def create_rooms():
-    """Create four rooms and connect their Room objects."""
+    """Create six rooms and connect their Room objects."""
 
     #Create the rooms
     entrance = Room(
         name="Main Hall",
-        description="A dimly lit hall.",
+        description="You see a dimly lit hall.",
     )
 
     sewers = Room(
         name="Sewers",
-        description="A damp tunnel. You sense another presence in the dark.",
+        description="You see a damp tunnel. You can sense another presence in the dark.",
         enemy=FatRat(),
         item=TORCH
     )
@@ -117,21 +117,21 @@ def create_rooms():
   
     locked = Room(
       name="Locked Room", 
-      description="A room with a locked door blocking the exit. Scratching sounds come from the corners.",
+      description="A room that looks like it has been abandoned.",
       enemy=FatRat(),
     )
     locked.unlocked = False
 
     skeleton = Room(
       name="Skeleton Room",
-      description="Bones litter the floor. Something stands in the shadows.",
+      description="You see bones littered on the floor. Something stands in the shadows.",
       enemy=Skeleton(),
       item=STRANGE_COIN
     )
 
     mystery = Room(
       name="Mystery Room",
-      description="You see an intimidating figure guarding three mysterious symbols that are carved into the wall.", 
+      description="You see three mysterious symbols that are carved into the wall.", 
       enemy=Dragon()
     )
 
