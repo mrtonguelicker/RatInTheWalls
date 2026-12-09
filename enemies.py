@@ -1,5 +1,3 @@
-# enemies.py
-
 class Enemy:
     """Base class for all enemies in the game."""
 
@@ -114,7 +112,7 @@ class Dragon(Enemy):
         super().__init__(
             name="Dragon",
             description="The final boss. A massive fire-breathing dragon.",
-            health=80,
+            health=100,
             attack=15,
             defense=6,
             loot=100,
