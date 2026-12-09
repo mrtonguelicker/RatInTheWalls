@@ -45,7 +45,6 @@ python main.py
 ```bash 
 pytest test_game.py
 ```
-Non-funtional as of now.
 
 ## Team 
 - Pragyay 
