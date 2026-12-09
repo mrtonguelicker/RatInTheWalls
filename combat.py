@@ -8,13 +8,18 @@ import random
 from enemies import Enemy
 
 def calculate_damage(attacker_attack, defender_def): 
-    # random damage, minimum is 1
+    """Calculate damage dealt with randomness, minimum of 1."""
     
     base = attacker_attack - defender_def
     damage = base + random.randint(-3, 3)
     return max(1, damage)
 
 def combat(player, enemy): 
+    """Run a turn-based combat loop between the player and an enemy.
+    
+    Returns True if the player wins, False otherwise.
+    """
+    
     if enemy.ascii_art: 
         print(enemy.ascii_art)
     print(f"\nA {enemy.name} appears!")

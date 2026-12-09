@@ -20,7 +20,7 @@ class Player:
     """
     
     def __init__(self, name): 
-        # create a new player, with just it's name; everything else is auto defaulted to base values
+        #create a new player, with just it's name; everything else is auto defaulted to base values
         
         self.name = name 
         self.health = 100 
@@ -31,12 +31,12 @@ class Player:
         self.current_room = None
 
     def is_alive(self): 
-        # self explanatory, checks if player is alive
+        #self explanatory, checks if player is alive
 
         return self.health > 0
 
     def take_damage(self, amount): 
-        # reduce player hp by a given amount
+        #reduce player hp by a given amount
 
         self.health = max(0, self.health - amount)
 
@@ -44,41 +44,41 @@ class Player:
             print(f"\nUh-oh, {self.name} has fallen...")
 
     def heal(self, amount): 
-        # self explanatory, heal the player by a a given amount
+        #self explanatory, heal the player by a a given amount
 
         self.health = min(self.max_health, self.health + amount)
 
-        print(f"{self.name} has healed for {amount} HP. ({self.health}/{self.max_health})")
+        print(f"{self.name} has healed for {amount} HP.({self.health}/{self.max_health})")
 
     def add_item(self, item): 
-        # append item to player's inventory (list)
+        #append item to player's inventory (list)
         
         self.inventory.append(item)
         
         print(f"Picked up: {item}")
     
     def show_inventory(self): 
-        # display current inventory
+        #display current inventory
         
         if not self.inventory: 
-            print ("Get a job, you got nothing right now.") ##Change before merging into main
+            print("You have nothing in your inventory.")
         else: 
-            # prints out the inventory as a list if its not empty
+            prints out the inventory as a list if its not empty
 
-            print ("Inventory: ")
+            print("Inventory: ")
             count = 1 
             for i in self.inventory: 
                 print(f" {count}.{i}")
                 count += 1
 
     def __str__(self): 
-        # return what the player is
+        #return what the player is
 
         return f"{self.name} - HP: {self.health}/{self.max_health}"
 
     
 def parse_command(user_input): 
-    # action = first word, everything else is what the action should be directed towards
+    #action = first word, everything else is what the action should be directed towards
     words = user_input.strip().lower().split()
 
     if not words: 
@@ -87,15 +87,16 @@ def parse_command(user_input):
     action = words[0]
     target = None
 
-    # takes "words", and joins everything except the first word in a string called "target"
+    #takes "words", and joins everything except the first word in a string called "target"
     if len(words) > 1: 
         target = " ".join(words[1:])
     else: 
         target = None
     
-    return (action, target)
+    return(action, target)
 
 def game_loop(player): 
+    """Run the main game loop, processing player commands each turn."""
     
     # --help-- 
     #            go <direction> - Move north/south/east/west
@@ -106,17 +107,17 @@ def game_loop(player):
     #            heal           - Use a HP potion
     #            quit           - Exit game
     
-    # main game loop
-    print ("\nType 'help' for a list of commands.\n")
+    #main game loop
+    print("\nType 'help' for a list of commands.\n")
 
     while player.is_alive():
 
-        # print room info 
+        #print room info 
         if player.current_room:
             print(player.current_room)
         
         print(f"\n[{player}]")
-        user_input = input ("> ")
+        user_input = input("> ")
         action, target = parse_command(user_input)
 
         if action is None: 
@@ -139,7 +140,7 @@ def game_loop(player):
                 previous_room = player.current_room
                 next_room = player.current_room.connections[target]
                 
-                # locked room check 
+                #locked room check 
                 if next_room.name == "Locked Room": 
                     result = locked_room(player)
                     print(result)
@@ -147,7 +148,7 @@ def game_loop(player):
                     if not has_item(player, "Old Key"):
                         continue
                 
-                # move player to target 
+                #move player to target 
                 player.current_room = next_room
                 print(f"You go to {next_room.name}.")
 
@@ -160,7 +161,7 @@ def game_loop(player):
                         print(f"You stumble back to {previous_room.name}.")
                         player.current_room = previous_room
 
-                # mystery room check
+                #mystery room check
                 elif next_room.name == "Mystery Room":
                     if next_room.enemy and next_room.enemy.is_alive():
                         print("A Dragon blocks your path. You must fight it first.") 
@@ -218,7 +219,7 @@ def game_loop(player):
                 print("There's nothing to fight here.") 
         
         elif action == "heal": 
-            # chevck for potion  
+            #check for potion  
             if not player.inventory: 
                 print("You got nothing to heal with.")
             else: 
@@ -232,6 +233,8 @@ def game_loop(player):
             print(f"Unknown command: '{action}'. Type 'help' for options.")
 
 def trigger_riddle(player): 
+    """Prompt the mystery room riddle and exit the game on correct answer."""
+
     result = mystery_room(player)
     print(result)
     if has_item(player, "Strange Coin"):
@@ -245,13 +248,14 @@ def trigger_riddle(player):
             print("Nothing happens. The symbols remain a mystery.")
 
 def main():
-    # start of the game and get player name
+    """Start the game, create the player, and begin the game loop."""
+
     print("=" * 50)
     print("        RAT IN THE WALLS")
     print("=" * 50)
     print()
 
-    name = input ("Enter your name, adventurer: ")
+    name = input("Enter your name, adventurer: ")
     if not name: 
         name = "Adventurer"
     name_stripped = name.strip()
@@ -266,7 +270,7 @@ def main():
 
     print(f"\nWelcome, {player.name}. You feel the walls watching you...")
 
-    # start game loop 
+    #start game loop 
     game_loop(player)
      
 if __name__ == "__main__": 
