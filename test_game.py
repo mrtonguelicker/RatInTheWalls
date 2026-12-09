@@ -199,6 +199,15 @@ def test_create_rooms():
     assert "skeleton" in rooms
     assert "mystery" in rooms
 
+def test_room_default_unlocked(): 
+    """Test hat rooms are unlocked by default."""
+    room = Room("Test", "A test room")
+    assert room.unlocked is True
+
+def test_locked_room_state(): 
+    """Test that the locked room starts locked"""
+    room = create_rooms()
+    assert rooms["locked"].unlocked is False
 
 #--------------------
 #Has Item Tests

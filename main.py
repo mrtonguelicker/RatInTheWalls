@@ -63,7 +63,7 @@ class Player:
         if not self.inventory: 
             print("You have nothing in your inventory.")
         else: 
-            prints out the inventory as a list if its not empty
+            #prints out the inventory as a list if its not empty
 
             print("Inventory: ")
             count = 1 
@@ -141,12 +141,16 @@ def game_loop(player):
                 next_room = player.current_room.connections[target]
                 
                 #locked room check 
-                if next_room.name == "Locked Room": 
-                    result = locked_room(player)
-                    print(result)
-                    
+                if next_room.name == "Locked Room" and not next_room.unlocked: 
                     if not has_item(player, "Old Key"):
+                        result = locked_room(player)
+                        print(result)
                         continue
+                    
+                    else: 
+                        result = locked_room(player)
+                        print(result)
+                        next_room.unlocked = True
                 
                 #move player to target 
                 player.current_room = next_room

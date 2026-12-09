@@ -24,6 +24,7 @@ class Room:
         self.enemy = enemy
         self.item = item
         self.is_shop = is_shop
+        self.unlocked = True
 
     def __str__(self):
         """Return the room name and description."""
@@ -97,12 +98,12 @@ def create_rooms():
     #Create the rooms
     entrance = Room(
         name="Main Hall",
-        description = "A dimly lit hall.",
+        description="A dimly lit hall.",
     )
 
     sewers = Room(
         name="Sewers",
-        description="A damp tunnel. You sense another presence in the dark. A torch flickers on the ground.",
+        description="A damp tunnel. You sense another presence in the dark.",
         enemy=FatRat(),
         item=TORCH
     )
@@ -119,6 +120,7 @@ def create_rooms():
       description="A room with a locked door blocking the exit. Scratching sounds come from the corners.",
       enemy=FatRat(),
     )
+    locked.unlocked = False
 
     skeleton = Room(
       name="Skeleton Room",
