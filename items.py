@@ -51,7 +51,7 @@ class Item:
         
         elif self.item_type == "weapon":
 
-            player.atk += self.value
+            player.attack += self.value
 
             print(f"\nYou equip the {self.name}.")
             print(f"Attack increased by {self.value}.")

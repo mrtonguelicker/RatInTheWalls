@@ -206,6 +206,7 @@ def game_loop(player):
                         player.add_item(SMALL_POTION)
                     elif room_name == "Dark Room": 
                         player.add_item(IRON_SWORD)
+                        IRON_SWORD.use(player)
                     elif room_name == "Locked Room": 
                         player.add_item(SMALL_POTION)
                     elif room_name == "Mystery Room": 
@@ -258,6 +259,7 @@ def main():
     player = Player(name_stripped)
     player.inventory.append(SMALL_POTION)
     player.inventory.append(RUSTY_DAGGER)
+    RUSTY_DAGGER.use(player)
 
     rooms = create_rooms()
     player.current_room = rooms["entrance"]
