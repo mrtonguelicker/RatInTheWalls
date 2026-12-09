@@ -11,7 +11,6 @@ RatInTheWalls is a turn-based dungeon crawler where you explore rooms, and battl
 ```bash 
 python main.py
 ```
-Non-functional right now.  
 
 ### Commands 
 
@@ -30,7 +29,17 @@ Non-functional right now.
 
 ## Map
 
-TBA
+```
+                 [Sewers]
+                    |
+                  north
+                    |
+               [Main Hall] -------------east---------> [Skeleton Room]
+                    |                                         |
+                  south                                     south
+                    |                                         |
+               [Dark Room] --east->[Locked Room] --east->[Mystery Room]                  
+```
 
 ## Running Tests
 ```bash 
