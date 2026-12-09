@@ -44,7 +44,7 @@ class Item:
 
         if self.item_type == "healing":
 
-            print (f"\nYou drink the {self.name}...")
+            print(f"\nYou drink the {self.name}...")
             player.heal(self.value)
 
             return True
@@ -69,13 +69,13 @@ class Item:
 
         elif self.item_type == "utility":
 
-            print (f"\nYou use the {self.name}, but nothing happens.")
+            print(f"\nYou use the {self.name}, but nothing happens.")
 
             return False
 
         else:
 
-            print ("\nThe item has no effect.")
+            print("\nThe item has no effect.")
 
             return False
 
@@ -322,7 +322,7 @@ def use_item(player, item_name):
 
               return True
 
-    print (f"\nYou do not possess '{item_name}'.")
+    print(f"\nYou do not possess '{item_name}'.")
     return False
 
 
